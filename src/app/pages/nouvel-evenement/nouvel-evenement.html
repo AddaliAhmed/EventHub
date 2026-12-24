@@ -1,4 +1,71 @@
-<section>
-  <h1>Créer un événement</h1>
-  <p>Le formulaire de création sera ajouté dans une prochaine étape.</p>
+﻿<section class="creation-evenement" aria-labelledby="titre-creation">
+  <h1 id="titre-creation">Nouvel événement</h1>
+  <p>Renseignez les informations de votre événement étudiant.</p>
+
+  <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
+    <label for="titre">Titre</label>
+    <input id="titre" type="text" maxlength="60" formControlName="titre" />
+    @if (formulaire.controls.titre.invalid && formulaire.controls.titre.touched) {
+      <small class="erreur">
+        @if (formulaire.controls.titre.hasError('required')) { Le titre est obligatoire. }
+        @else if (formulaire.controls.titre.hasError('minlength')) { Le titre doit contenir au moins 5 caractères. }
+        @else { Le titre ne peut pas dépasser 60 caractères. }
+      </small>
+    }
+
+    <label for="description">Description</label>
+    <textarea id="description" rows="5" formControlName="description"></textarea>
+    @if (formulaire.controls.description.invalid && formulaire.controls.description.touched) {
+      <small class="erreur">
+        @if (formulaire.controls.description.hasError('required')) { La description est obligatoire. }
+        @else { La description doit contenir au moins 20 caractères. }
+      </small>
+    }
+
+    <label for="categorie">Catégorie</label>
+    <select id="categorie" formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+
+    <label for="club">Club organisateur</label>
+    <input id="club" type="text" formControlName="club" />
+    @if (formulaire.controls.club.invalid && formulaire.controls.club.touched) {
+      <small class="erreur">Le nom du club est obligatoire.</small>
+    }
+
+    <label for="lieu">Lieu</label>
+    <input id="lieu" type="text" formControlName="lieu" />
+    @if (formulaire.controls.lieu.invalid && formulaire.controls.lieu.touched) {
+      <small class="erreur">Le lieu est obligatoire.</small>
+    }
+
+    <label for="date">Date et heure</label>
+    <input id="date" type="datetime-local" formControlName="date" />
+    @if (formulaire.controls.date.invalid && formulaire.controls.date.touched) {
+      <small class="erreur">
+        @if (formulaire.controls.date.hasError('required')) { La date et l’heure sont obligatoires. }
+        @else { Choisissez une date et une heure dans le futur. }
+      </small>
+    }
+
+    <label for="capacite">Capacité (places)</label>
+    <input id="capacite" type="number" min="5" step="1" formControlName="capacite" />
+    @if (formulaire.controls.capacite.invalid && formulaire.controls.capacite.touched) {
+      <small class="erreur">
+        @if (formulaire.controls.capacite.hasError('required')) { La capacité est obligatoire. }
+        @else if (formulaire.controls.capacite.hasError('min')) { La capacité minimale est de 5 places. }
+        @else { La capacité doit être un nombre entier. }
+      </small>
+    }
+
+    <label class="case-gratuit">
+      <input type="checkbox" formControlName="gratuit" />
+      Événement gratuit
+    </label>
+
+    <button type="submit" [disabled]="formulaire.invalid">Publier l’événement</button>
+  </form>
 </section>

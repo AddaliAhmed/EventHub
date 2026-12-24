@@ -1,0 +1,10 @@
+﻿.creation-evenement { max-width: 42rem; margin: 0 auto; }
+h1 { color: #173b70; }
+form { display: grid; gap: 0.55rem; margin-top: 1.5rem; }
+form > label { margin-top: 0.45rem; font-weight: 700; }
+input:not([type="checkbox"]), textarea, select { box-sizing: border-box; width: 100%; min-height: 2.6rem; padding: 0.5rem 0.65rem; border: 1px solid #aeb9c8; border-radius: 0.35rem; background: white; color: #1f2937; font: inherit; }
+textarea { min-height: 7rem; resize: vertical; }
+.case-gratuit { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.75rem; }
+button { justify-self: start; margin-top: 0.75rem; padding: 0.7rem 1rem; border: 0; border-radius: 0.4rem; background: #174ea6; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+.erreur { color: #a11b1b; }
