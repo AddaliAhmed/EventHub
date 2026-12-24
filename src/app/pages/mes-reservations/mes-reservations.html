@@ -1,4 +1,33 @@
-<section>
-  <h1>Mes réservations</h1>
-  <p>La liste de vos réservations sera disponible dans une prochaine étape.</p>
+﻿<section class="mes-reservations" aria-labelledby="titre-reservations">
+  <h1 id="titre-reservations">Mes réservations</h1>
+
+  <div class="liste-reservations">
+    @for (element of reservations(); track element.reservation.id) {
+      <article class="reservation">
+        <div class="informations">
+          <h2>{{ element.evenement?.titre ?? 'Événement introuvable' }}</h2>
+          <dl>
+            <div>
+              <dt>Date de l’événement</dt>
+              <dd>
+                @if (element.evenement) {
+                  {{ element.evenement.date | date: 'fullDate' }}
+                } @else {
+                  Date indisponible
+                }
+              </dd>
+            </div>
+            <div><dt>Places réservées</dt><dd>{{ element.reservation.nbPlaces }}</dd></div>
+            <div><dt>Date de réservation</dt><dd>{{ element.reservation.dateReservation | date: 'medium' }}</dd></div>
+          </dl>
+        </div>
+        <button type="button" (click)="annuler(element.reservation.id)">
+          Annuler
+        </button>
+      </article>
+    } @empty {
+      <p class="aucune-reservation">Vous n’avez aucune réservation pour le moment.</p>
+      <a routerLink="/evenements">Découvrir les événements</a>
+    }
+  </div>
 </section>

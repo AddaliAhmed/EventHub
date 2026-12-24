@@ -2,6 +2,7 @@
 .barre-entete { display: flex; align-items: center; gap: 1.5rem; max-width: 72rem; margin: auto; padding: 1rem 2rem; }
 a { color: inherit; text-decoration: none; }
 a:hover, a.actif { text-decoration: underline; text-underline-offset: 0.25rem; }
+.compteur-reservations { font-variant-numeric: tabular-nums; }
 .marque { font-size: 1.35rem; font-weight: 700; }
 nav, .session { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 nav { flex: 1; }

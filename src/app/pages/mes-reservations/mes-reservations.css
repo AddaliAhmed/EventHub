@@ -1,0 +1,13 @@
+﻿.mes-reservations { max-width: 58rem; margin: 0 auto; }
+h1 { color: #173b70; }
+.liste-reservations { display: grid; gap: 1rem; }
+.reservation { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.25rem; border: 1px solid #d8e0eb; border-radius: 0.75rem; background: white; }
+h2 { margin: 0 0 0.8rem; font-size: 1.2rem; }
+dl { display: grid; gap: 0.45rem; margin: 0; }
+dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.75rem; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+button { flex: 0 0 auto; padding: 0.6rem 0.9rem; border: 1px solid #a11b1b; border-radius: 0.4rem; background: white; color: #a11b1b; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { background: #fff1f1; }
+.aucune-reservation { margin: 0; padding: 1.5rem; border: 1px dashed #9ca3af; border-radius: 0.75rem; text-align: center; }
+@media (max-width: 36rem) { .reservation { align-items: flex-start; flex-direction: column; } dl div { grid-template-columns: 1fr; gap: 0.15rem; } }

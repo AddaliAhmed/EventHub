@@ -3,7 +3,9 @@
   <nav aria-label="Navigation principale">
     <a routerLink="/evenements" routerLinkActive="actif">Événements</a>
     @if (session.utilisateurConnecte(); as utilisateur) {
-      <a routerLink="/mes-reservations" routerLinkActive="actif">Mes réservations</a>
+      <a routerLink="/mes-reservations" routerLinkActive="actif">
+        Mes réservations <span class="compteur-reservations">({{ nombreReservations() }})</span>
+      </a>
       @if (utilisateur.role === 'organisateur') {
         <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a>
       }
