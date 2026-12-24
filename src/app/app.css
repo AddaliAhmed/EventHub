@@ -1,22 +1,32 @@
-:host {
-  display: block;
-  min-height: 100%;
-  color: #1f2937;
-  font-family: Arial, sans-serif;
+﻿:host {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  color: #203047;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .contenu-principal {
-  width: min(72rem, calc(100% - 2rem));
-  min-height: 60vh;
+  width: min(76rem, calc(100% - 3rem));
+  min-height: 62vh;
+  flex: 1;
   margin: 0 auto;
-  padding: 2rem 0;
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
 }
 
 .pied-page-placeholder {
-  min-height: 5rem;
+  min-height: 5.5rem;
 }
 
 .pied-page-chargement {
   padding: 1.5rem;
+  color: #66758a;
   text-align: center;
+}
+
+@media (max-width: 38rem) {
+  .contenu-principal {
+    width: min(100% - 2rem, 76rem);
+    padding-block: 2rem 3rem;
+  }
 }

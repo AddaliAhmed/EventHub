@@ -1,3 +1,20 @@
-:host { display: block; background: #edf2f8; color: #374151; }
-.pied-page { padding: 1.25rem; text-align: center; }
-p { margin: 0; }
+﻿:host {
+  display: block;
+  color: #52647a;
+  background: #eaf0f6;
+}
+
+.pied-page {
+  display: grid;
+  min-height: 5.5rem;
+  place-items: center;
+  padding: 1.5rem;
+  border-top: 1px solid #dce5ef;
+  text-align: center;
+}
+
+p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 550;
+}

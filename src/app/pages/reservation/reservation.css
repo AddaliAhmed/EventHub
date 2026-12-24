@@ -1,14 +1,139 @@
-﻿.reservation { max-width: 38rem; margin: 0 auto; }
-.reservation > a:first-child { color: #174ea6; }
-h1 { color: #173b70; }
-h2 { margin-bottom: 0.35rem; }
-form { display: grid; gap: 0.55rem; margin-top: 1.25rem; }
-form > label { margin-top: 0.45rem; font-weight: 700; }
-input:not([type="checkbox"]) { min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid #aeb9c8; border-radius: 0.35rem; font: inherit; }
-.case-regles { display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 0.8rem; }
-.case-regles input { margin-top: 0.2rem; }
-button, .bouton { display: inline-block; justify-self: start; margin-top: 0.8rem; padding: 0.7rem 1rem; border: 0; border-radius: 0.4rem; background: #174ea6; color: white; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.erreur { margin: 0; color: #a11b1b; }
-.confirmation { padding: 1rem; border-radius: 0.5rem; background: #e2f5e9; color: #17663a; font-weight: 700; }
-.information { color: #17663a; font-weight: 700; }
-.disponibilite { color: #173b70; font-weight: 700; }
+﻿.reservation {
+  max-width: 43rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid #dce5ef;
+  border-radius: 1.15rem;
+  background: linear-gradient(145deg, #fff, #f9fcff);
+  box-shadow: 0 18px 48px rgb(20 45 75 / 8%);
+}
+
+.reservation > a:first-child {
+  color: #526b88;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reservation > a:first-child:hover {
+  color: #1d4ed8;
+}
+
+h1 {
+  margin: 1.1rem 0 0.6rem;
+  color: #102a43;
+  font-size: clamp(1.85rem, 4vw, 2.4rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+h2 {
+  margin: 1.25rem 0 0.25rem;
+  color: #263c56;
+  font-size: 1.15rem;
+}
+
+.reservation > p:not(.confirmation, .information, .erreur) {
+  margin-top: 0;
+  color: #718198;
+}
+
+form {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+}
+
+form > label {
+  margin-top: 0.55rem;
+  color: #40536b;
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+input:not([type="checkbox"]) {
+  min-height: 2.8rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d2deea;
+  border-radius: 0.6rem;
+  background: #fbfdff;
+  color: #203047;
+  font: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input:not([type="checkbox"]):focus {
+  border-color: #6090ec;
+  outline: 0;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 11%);
+}
+
+.case-regles {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  color: #43566e;
+  font-size: 0.9rem;
+}
+
+.case-regles input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.15rem 0 0;
+  accent-color: #0f766e;
+}
+
+button,
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.8rem;
+  margin-top: 0.9rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #1d4ed8;
+  border-radius: 0.62rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 6px 14px rgb(37 99 235 / 18%);
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover,
+.bouton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 18px rgb(37 99 235 / 25%);
+}
+
+.erreur {
+  margin: 0;
+  color: #a12835;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.confirmation,
+.information {
+  padding: 1rem 1.1rem;
+  border: 1px solid #bce9d0;
+  border-radius: 0.75rem;
+  background: #effbf4;
+  color: #17633e;
+  font-weight: 750;
+}
+
+.disponibilite {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.55rem;
+  background: #e8f7f4;
+  color: #0f766e;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
