@@ -12,10 +12,18 @@ export class ReservationsService {
     return this.etat().filter((reservation) => reservation.email === email);
   }
 
+  aDejaReserve(email: string, evenementId: number): boolean {
+    return this.etat().some(
+      (reservation) => reservation.email === email && reservation.evenementId === evenementId,
+    );
+  }
+
   creer(reservation: Omit<Reservation, 'id' | 'dateReservation'>): Reservation | null {
     const evenement = this.evenementsService.obtenirParId(reservation.evenementId);
     if (
       !evenement ||
+      evenement.date.getTime() < Date.now() ||
+      this.aDejaReserve(reservation.email, reservation.evenementId) ||
       !Number.isInteger(reservation.nbPlaces) ||
       reservation.nbPlaces <= 0 ||
       evenement.placesReservees + reservation.nbPlaces > evenement.capacite

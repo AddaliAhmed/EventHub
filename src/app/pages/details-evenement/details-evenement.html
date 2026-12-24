@@ -1,5 +1,38 @@
-<section>
-  <h1>Détails de l’événement</h1>
-  <p>La page de détail sera ajoutée dans une prochaine étape.</p>
-  <p>Identifiant de l’événement : {{ id() }}</p>
+﻿<section class="details" aria-labelledby="titre-evenement">
+  @if (evenement(); as evenement) {
+    <a class="retour" routerLink="/evenements">← Retour aux événements</a>
+    <article>
+      <header>
+        <p class="reference">Référence : {{ evenement.id }}</p>
+        <p class="categorie">{{ evenement.categorie }}</p>
+        <h1 id="titre-evenement">{{ evenement.titre }}</h1>
+        <p class="club">Organisé par {{ evenement.club }}</p>
+      </header>
+
+      <p class="description">{{ evenement.description }}</p>
+      <dl>
+        <div><dt>Date</dt><dd>{{ evenement.date | date: 'fullDate' }} à {{ evenement.date | date: 'shortTime' }}</dd></div>
+        <div><dt>Lieu</dt><dd>{{ evenement.lieu }}</dd></div>
+        <div><dt>Tarif</dt><dd>{{ evenement.gratuit ? 'Gratuit' : 'Payant' }}</dd></div>
+        <div><dt>Capacité</dt><dd>{{ evenement.capacite }} places</dd></div>
+        <div><dt>Places réservées</dt><dd>{{ evenement.placesReservees }} / {{ evenement.capacite }}</dd></div>
+      </dl>
+
+      <div class="jauge">
+        <label for="progression-places">Remplissage des places</label>
+        <progress id="progression-places" [value]="evenement.placesReservees" [max]="evenement.capacite"></progress>
+        <p>{{ evenement | etatPlaces }}</p>
+      </div>
+
+      @if (dejaInscrit()) {
+        <p class="inscrit" role="status">Vous êtes déjà inscrit</p>
+      }
+      @if (estDisponiblePourReservation() && !dejaInscrit()) {
+        <a class="bouton" [routerLink]="['/evenements', evenement.id, 'reserver']">Réserver</a>
+      }
+    </article>
+  } @else {
+    <p class="introuvable" role="status">Événement introuvable</p>
+    <a class="retour" routerLink="/evenements">Retour aux événements</a>
+  }
 </section>

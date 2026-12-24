@@ -1,0 +1,14 @@
+﻿.reservation { max-width: 38rem; margin: 0 auto; }
+.reservation > a:first-child { color: #174ea6; }
+h1 { color: #173b70; }
+h2 { margin-bottom: 0.35rem; }
+form { display: grid; gap: 0.55rem; margin-top: 1.25rem; }
+form > label { margin-top: 0.45rem; font-weight: 700; }
+input:not([type="checkbox"]) { min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid #aeb9c8; border-radius: 0.35rem; font: inherit; }
+.case-regles { display: flex; align-items: flex-start; gap: 0.6rem; margin-top: 0.8rem; }
+.case-regles input { margin-top: 0.2rem; }
+button, .bouton { display: inline-block; justify-self: start; margin-top: 0.8rem; padding: 0.7rem 1rem; border: 0; border-radius: 0.4rem; background: #174ea6; color: white; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.erreur { margin: 0; color: #a11b1b; }
+.confirmation { padding: 1rem; border-radius: 0.5rem; background: #e2f5e9; color: #17663a; font-weight: 700; }
+.information { color: #17663a; font-weight: 700; }
+.disponibilite { color: #173b70; font-weight: 700; }

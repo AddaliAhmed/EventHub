@@ -14,5 +14,6 @@ dd { margin: 0; }
 .competition { background: #ffedd5; }
 .sortie { background: #f3e8ff; }
 .statut-termine { color: #7f1d1d; font-weight: 700; }
+.details { align-self: flex-start; color: #174ea6; font-weight: 700; }
 button { align-self: flex-start; margin-top: auto; padding: 0.55rem 0.8rem; border: 0; border-radius: 0.4rem; background: #174ea6; color: white; cursor: pointer; }
 button:hover { background: #123b7d; }

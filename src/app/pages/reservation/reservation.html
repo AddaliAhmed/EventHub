@@ -1,5 +1,69 @@
-<section>
-  <h1>Réserver des places</h1>
-  <p>La réservation sera disponible dans une prochaine étape.</p>
-  <p>Identifiant de l’événement : {{ id() }}</p>
+﻿<section class="reservation" aria-labelledby="titre-reservation">
+  @if (evenement(); as evenement) {
+    <a routerLink="/evenements">← Retour aux événements</a>
+    <h1 id="titre-reservation">Réserver des places</h1>
+    <h2>{{ evenement.titre }}</h2>
+    <p>{{ evenement.date | date: 'fullDate' }} · {{ evenement.lieu }}</p>
+
+    @if (confirmation()) {
+      <p class="confirmation" role="status">Votre réservation est confirmée.</p>
+      <a class="bouton" routerLink="/mes-reservations">Mes réservations</a>
+    } @else if (dejaInscrit()) {
+      <p class="information" role="status">Vous êtes déjà inscrit à cet événement.</p>
+      <a routerLink="/mes-reservations">Consulter mes réservations</a>
+    } @else if (evenementIndisponible()) {
+      <p class="erreur" role="status">
+        @if (estPasse()) {
+          Cet événement est terminé.
+        } @else {
+          Cet événement est complet. Aucune réservation n’est possible.
+        }
+      </p>
+    } @else {
+      <p class="disponibilite">{{ placesRestantes() }} place(s) restante(s)</p>
+      <form [formGroup]="formulaire" (ngSubmit)="soumettre()" novalidate>
+        <label for="nom">Nom complet</label>
+        <input id="nom" type="text" autocomplete="name" formControlName="nom" />
+        @if (formulaire.controls.nom.invalid && formulaire.controls.nom.touched) {
+          <small class="erreur">@if (formulaire.controls.nom.hasError('required')) { Le nom complet est obligatoire. } @else { Saisissez au moins deux mots. }</small>
+        }
+
+        <label for="telephone">Téléphone (8 chiffres)</label>
+        <input id="telephone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="8" formControlName="telephone" />
+        @if (formulaire.controls.telephone.invalid && formulaire.controls.telephone.touched) {
+          <small class="erreur">Saisissez un numéro composé de 8 chiffres.</small>
+        }
+
+        <label for="nbPlaces">Nombre de places</label>
+        <input id="nbPlaces" type="number" min="1" max="4" step="1" formControlName="nbPlaces" />
+        @if (formulaire.controls.nbPlaces.invalid && formulaire.controls.nbPlaces.touched) {
+          <small class="erreur">
+            @if (formulaire.controls.nbPlaces.hasError('required')) {
+              Le nombre de places est obligatoire.
+            } @else if (formulaire.controls.nbPlaces.hasError('min') || formulaire.controls.nbPlaces.hasError('max')) {
+              Choisissez entre 1 et 4 places.
+            } @else if (formulaire.controls.nbPlaces.hasError('placesDisponibles')) {
+              Il ne reste que {{ placesRestantes() }} place(s).
+            }
+          </small>
+        }
+
+        <label class="case-regles">
+          <input type="checkbox" formControlName="reglesAcceptees" />
+          J’accepte les règles du club pour cet événement.
+        </label>
+        @if (formulaire.controls.reglesAcceptees.invalid && formulaire.controls.reglesAcceptees.touched) {
+          <small class="erreur">Vous devez accepter les règles du club.</small>
+        }
+
+        @if (erreurReservation) {
+          <p class="erreur" role="alert">La réservation n’a pas pu être enregistrée. Vérifiez les places disponibles et réessayez.</p>
+        }
+        <button type="submit">Confirmer la réservation</button>
+      </form>
+    }
+  } @else {
+    <p class="erreur" role="status">Événement introuvable</p>
+    <a routerLink="/evenements">Retour aux événements</a>
+  }
 </section>

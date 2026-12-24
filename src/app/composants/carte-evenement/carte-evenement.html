@@ -18,5 +18,6 @@
   @if (estTermine()) {
     <span class="statut-termine">Terminé</span>
   }
+  <a class="details" [routerLink]="['/evenements', evenement().id]">Voir les détails</a>
   <button type="button" (click)="favori.emit(evenement().id)">Ajouter aux favoris</button>
 </article>

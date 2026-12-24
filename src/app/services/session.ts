@@ -1,4 +1,4 @@
-import { computed, Injectable, signal } from '@angular/core';
+﻿import { computed, Injectable, signal } from '@angular/core';
 import type { Utilisateur } from '../modeles/utilisateur';
 
 interface Compte {
@@ -20,7 +20,7 @@ export class SessionService {
       motDePasse: 'etudiant123',
       utilisateur: {
         email: 'etudiant@iset.tn',
-        nom: 'Étudiant',
+        nom: 'Étudiant ISET',
         role: 'etudiant',
       },
     },
