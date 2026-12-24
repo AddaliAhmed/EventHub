@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { SessionService } from '../../services/session';
 
 @Component({
@@ -11,4 +11,10 @@ import { SessionService } from '../../services/session';
 })
 export class EnTete {
   protected readonly session = inject(SessionService);
+  private readonly router = inject(Router);
+
+  protected async deconnecter(): Promise<void> {
+    this.session.deconnecter();
+    await this.router.navigateByUrl('/evenements');
+  }
 }

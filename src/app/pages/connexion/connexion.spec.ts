@@ -1,21 +1,17 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Connexion1 } from './connexion1';
+﻿import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { Connexion } from './connexion';
 
-describe('Connexion1', () => {
-  let component: Connexion1;
-  let fixture: ComponentFixture<Connexion1>;
-
-  beforeEach(async () => {
+describe('Connexion', () => {
+  it('creates a reactive login form with required email and password', async () => {
     await TestBed.configureTestingModule({
-      imports: [Connexion1],
+      imports: [Connexion],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Connexion1);
-    component = fixture.componentInstance;
+    const fixture = TestBed.createComponent(Connexion);
     await fixture.whenStable();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

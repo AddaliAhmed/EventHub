@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import type { Utilisateur } from '../modeles/utilisateur';
 
 interface Compte {
@@ -11,6 +11,8 @@ interface Compte {
 export class SessionService {
   private readonly etat = signal<Utilisateur | null>(null);
   readonly utilisateurConnecte = this.etat.asReadonly();
+  readonly connecte = computed(() => this.etat() !== null);
+  readonly role = computed(() => this.etat()?.role ?? null);
 
   private readonly comptes: Compte[] = [
     {
@@ -50,10 +52,10 @@ export class SessionService {
   }
 
   estConnecte(): boolean {
-    return this.etat() !== null;
+    return this.connecte();
   }
 
   obtenirRole(): Utilisateur['role'] | null {
-    return this.etat()?.role ?? null;
+    return this.role();
   }
 }

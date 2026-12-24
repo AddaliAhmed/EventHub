@@ -1,13 +1,18 @@
-<header class="barre-entete">
-  <a class="marque" routerLink="/" aria-label="EventHub, accueil">EventHub</a>
+﻿<header class="barre-entete">
+  <a class="marque" routerLink="/evenements" aria-label="EventHub, accueil">EventHub</a>
   <nav aria-label="Navigation principale">
     <a routerLink="/evenements" routerLinkActive="actif">Événements</a>
-    <a routerLink="/mes-reservations" routerLinkActive="actif">Mes réservations</a>
-    <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Proposer un événement</a>
+    @if (session.utilisateurConnecte(); as utilisateur) {
+      <a routerLink="/mes-reservations" routerLinkActive="actif">Mes réservations</a>
+      @if (utilisateur.role === 'organisateur') {
+        <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a>
+      }
+    }
   </nav>
   <div class="session">
     @if (session.utilisateurConnecte(); as utilisateur) {
       <span>Connecté : {{ utilisateur.nom }}</span>
+      <button type="button" (click)="deconnecter()">Déconnexion</button>
     } @else {
       <a routerLink="/connexion">Connexion</a>
     }

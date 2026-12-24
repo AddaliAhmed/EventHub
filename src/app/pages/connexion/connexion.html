@@ -1,4 +1,26 @@
-<section>
-  <h1>Connexion</h1>
-  <p>La page de connexion sera ajoutée dans une prochaine étape.</p>
+﻿<section class="panneau-connexion" aria-labelledby="titre-connexion">
+  <h1 id="titre-connexion">Connexion</h1>
+  <p>Connectez-vous avec votre compte de démonstration EventHub.</p>
+
+  <form [formGroup]="formulaire" (ngSubmit)="soumettre()">
+    <label for="email">Adresse e-mail</label>
+    <input id="email" type="email" autocomplete="username" formControlName="email" />
+    @if (formulaire.controls.email.touched && formulaire.controls.email.hasError('required')) {
+      <small class="erreur">L’adresse e-mail est obligatoire.</small>
+    } @else if (formulaire.controls.email.touched && formulaire.controls.email.hasError('email')) {
+      <small class="erreur">Saisissez une adresse e-mail valide.</small>
+    }
+
+    <label for="mot-de-passe">Mot de passe</label>
+    <input id="mot-de-passe" type="password" autocomplete="current-password" formControlName="motDePasse" />
+    @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.hasError('required')) {
+      <small class="erreur">Le mot de passe est obligatoire.</small>
+    }
+
+    @if (erreurIdentifiants) {
+      <p class="erreur" role="alert">Adresse e-mail ou mot de passe incorrect.</p>
+    }
+
+    <button type="submit">Se connecter</button>
+  </form>
 </section>
