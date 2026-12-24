@@ -1,5 +1,13 @@
-<main class="app-shell">
-  <h1>EventHub</h1>
-  <p>La plateforme des événements étudiants.</p>
+<app-en-tete />
+
+<main class="contenu-principal">
   <router-outlet />
 </main>
+
+@defer (on viewport) {
+  <app-pied-page />
+} @placeholder {
+  <div class="pied-page-placeholder" aria-hidden="true"></div>
+} @loading (minimum 300ms) {
+  <p class="pied-page-chargement" aria-live="polite">Chargement du pied de page…</p>
+}

@@ -11,6 +11,22 @@
   padding: 2rem;
 }
 
+.contenu-principal {
+  width: min(72rem, calc(100% - 2rem));
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.pied-page-placeholder {
+  min-height: 5rem;
+}
+
+.pied-page-chargement {
+  padding: 1.5rem;
+  text-align: center;
+}
+
 h1 {
   margin: 0;
   color: #174ea6;

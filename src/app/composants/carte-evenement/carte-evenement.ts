@@ -1,0 +1,16 @@
+import { DatePipe } from '@angular/common';
+import { Component, computed, input, output } from '@angular/core';
+import type { Evenement } from '../../modeles/evenement';
+
+@Component({
+  selector: 'app-carte-evenement',
+  standalone: true,
+  imports: [DatePipe],
+  styleUrl: './carte-evenement.css',
+  templateUrl: './carte-evenement.html',
+})
+export class CarteEvenement {
+  readonly evenement = input.required<Evenement>();
+  readonly favori = output<number>();
+  protected readonly estTermine = computed(() => this.evenement().date.getTime() < Date.now());
+}

@@ -1,0 +1,21 @@
+<article class="carte" [class.termine]="estTermine()">
+  <div class="entete-carte">
+    <h2>{{ evenement().titre }}</h2>
+    @switch (evenement().categorie) {
+      @case ('atelier') { <span class="badge atelier">Atelier</span> }
+      @case ('conference') { <span class="badge conference">Conférence</span> }
+      @case ('competition') { <span class="badge competition">Compétition</span> }
+      @case ('sortie') { <span class="badge sortie">Sortie</span> }
+    }
+  </div>
+  <p class="club">{{ evenement().club }}</p>
+  <dl>
+    <div><dt>Date</dt><dd>{{ evenement().date | date: 'mediumDate' }}</dd></div>
+    <div><dt>Lieu</dt><dd>{{ evenement().lieu }}</dd></div>
+    <div><dt>Tarif</dt><dd>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</dd></div>
+  </dl>
+  @if (estTermine()) {
+    <span class="statut-termine">Terminé</span>
+  }
+  <button type="button" (click)="favori.emit(evenement().id)">Ajouter aux favoris</button>
+</article>

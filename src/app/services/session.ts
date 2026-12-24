@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import type { Utilisateur } from '../modeles/utilisateur';
 
-interface CompteDemo {
+interface Compte {
   email: string;
   motDePasse: string;
   utilisateur: Utilisateur;
@@ -12,7 +12,7 @@ export class SessionService {
   private readonly etat = signal<Utilisateur | null>(null);
   readonly utilisateurConnecte = this.etat.asReadonly();
 
-  private readonly comptes: CompteDemo[] = [
+  private readonly comptes: Compte[] = [
     {
       email: 'etudiant@iset.tn',
       motDePasse: 'etudiant123',

@@ -1,0 +1,13 @@
+<header class="barre-entete">
+  <a class="marque" routerLink="/" aria-label="EventHub, accueil">EventHub</a>
+  <nav aria-label="Navigation principale">
+    <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Événements</a>
+  </nav>
+  <div class="session">
+    @if (session.utilisateurConnecte(); as utilisateur) {
+      <span>Connecté : {{ utilisateur.nom }}</span>
+    } @else {
+      <a routerLink="/connexion">Connexion</a>
+    }
+  </div>
+</header>
