@@ -17,6 +17,12 @@ describe('DetailsEvenement', () => {
   });
 
   it('displays a reservation link for an event with normal availability', () => {
+    const contenu = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(contenu).toContain('Initiation au développement web');
+    expect(contenu).toContain('Club Informatique');
+    expect(contenu).toContain('Laboratoire 3');
+    expect(contenu).toContain('18 / 24');
+    expect(fixture.nativeElement.querySelector('progress')?.getAttribute('max')).toBe('24');
     expect(fixture.nativeElement.querySelector('.bouton')).not.toBeNull();
   });
 

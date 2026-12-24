@@ -37,6 +37,12 @@ describe('pipes d’événements', () => {
     expect(resultat.map((evenement) => evenement.id)).toEqual([1]);
   });
 
+  it('recherche aussi dans les titres sans tenir compte de la casse', () => {
+    const resultat = new FiltreEvenementsPipe().transform(exemples, 'ANGULAR', 'toutes');
+
+    expect(resultat.map((evenement) => evenement.id)).toEqual([1]);
+  });
+
   it('combine le filtre catégorie sans texte et conserve les événements correspondants', () => {
     const resultat = new FiltreEvenementsPipe().transform(exemples, '', 'conference');
 
