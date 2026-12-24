@@ -14,6 +14,7 @@
     <div><dt>Lieu</dt><dd>{{ evenement().lieu }}</dd></div>
     <div><dt>Tarif</dt><dd>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</dd></div>
   </dl>
+  <p class="places">{{ evenement() | etatPlaces }}</p>
   @if (estTermine()) {
     <span class="statut-termine">Terminé</span>
   }

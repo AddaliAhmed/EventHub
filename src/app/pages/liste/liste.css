@@ -1,0 +1,10 @@
+.titre-section { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+h1 { margin: 0 0 0.5rem; color: #173b70; }
+.titre-section p { margin: 0; color: #4b5563; }
+.titre-section .compteur-favoris { padding: 0.65rem 0.9rem; border-radius: 0.5rem; background: #e8effa; color: #173b70; font-weight: 700; }
+.outils-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.outils-liste label { display: grid; gap: 0.4rem; color: #374151; font-weight: 700; }
+.outils-liste input, .outils-liste select { box-sizing: border-box; width: 100%; min-height: 2.7rem; padding: 0.55rem 0.7rem; border: 1px solid #aeb9c8; border-radius: 0.4rem; background: white; color: #1f2937; font: inherit; }
+.grille-evenements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.aucun-evenement { grid-column: 1 / -1; padding: 2rem; border: 1px dashed #9ca3af; border-radius: 0.75rem; text-align: center; }
+@media (max-width: 36rem) { .titre-section { align-items: flex-start; flex-direction: column; } }

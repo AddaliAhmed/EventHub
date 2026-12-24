@@ -1,0 +1,39 @@
+<section aria-labelledby="titre-evenements">
+  <div class="titre-section">
+    <div>
+      <h1 id="titre-evenements">Événements étudiants</h1>
+      <p>Découvrez les prochains rendez-vous du campus.</p>
+    </div>
+    <p class="compteur-favoris" aria-live="polite">Favoris : {{ nombreFavoris() }}</p>
+  </div>
+
+  <div class="outils-liste">
+    <label>Rechercher un événement ou un club
+      <input type="search" name="recherche" placeholder="Ex. conférence, Club Informatique" [(ngModel)]="recherche"/>
+    </label>
+    <label>Catégorie
+      <select [value]="categorie" (change)="changerCategorie($event)">
+        <option value="toutes">Toutes</option>
+        <option value="atelier">Atelier</option>
+        <option value="conference">Conférence</option>
+        <option value="competition">Compétition</option>
+        <option value="sortie">Sortie</option>
+      </select>
+    </label>
+    <label>Trier par
+      <select [value]="tri" (change)="changerTri($event)">
+        <option value="date-asc">Date croissante</option>
+        <option value="date-desc">Date décroissante</option>
+        <option value="places">Places disponibles</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="grille-evenements">
+    @for (evenement of evenementsService.evenements() | filtreEvenements: recherche : categorie | triEvenements: tri; track evenement.id) {
+      <app-carte-evenement [evenement]="evenement" (favori)="ajouterFavori($event)"/>
+    } @empty {
+      <p class="aucun-evenement">Aucun événement n’est disponible pour le moment.</p>
+    }
+  </div>
+</section>

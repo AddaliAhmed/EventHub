@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { EnTete } from './composants/en-tete';
-import { PiedPage } from './composants/pied-page';
+import { EnTete } from './composants/en-tete/en-tete';
+import { PiedPage } from './composants/pied-page/pied-page';
 
 @Component({
   standalone: true,
